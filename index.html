@@ -481,15 +481,15 @@
                         <div class="space-y-2">
                             <label class="flex items-center gap-3 p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 cursor-pointer border border-slate-700 transition">
                                 <input type="checkbox" class="auto-fan-check accent-emerald-500 w-4 h-4" value="4" checked onchange="saveAutoFanTargets()">
-                                <span class="text-xs text-white font-medium">พัดลมตัวที่ 1 (Channel 4)</span>
+                                <span class="text-xs text-white font-medium">พัดลมห้องครัว (Channel 4)</span>
                             </label>
                             <label class="flex items-center gap-3 p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 cursor-pointer border border-slate-700 transition">
                                 <input type="checkbox" class="auto-fan-check accent-emerald-500 w-4 h-4" value="5" checked onchange="saveAutoFanTargets()">
-                                <span class="text-xs text-white font-medium">พัดลมตัวที่ 2 (Channel 5)</span>
+                                <span class="text-xs text-white font-medium">พัดลมห้องนอน (Channel 5)</span>
                             </label>
                             <label class="flex items-center gap-3 p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 cursor-pointer border border-slate-700 transition">
                                 <input type="checkbox" class="auto-fan-check accent-emerald-500 w-4 h-4" value="6" onchange="saveAutoFanTargets()">
-                                <span class="text-xs text-white font-medium">พัดลมตัวที่ 3 (Channel 6)</span>
+                                <span class="text-xs text-white font-medium">พัดลมห้องนั่งเล่น (Channel 6)</span>
                             </label>
                         </div>
                     </div>
@@ -523,13 +523,13 @@
                     <div>
                         <label class="block text-xs text-slate-400 mb-1">เลือกอุปกรณ์:</label>
                         <select id="timerDeviceSelect" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emqx-500">
-                            <option value="0">หลอดไฟดวงที่ 1 (Ch 0)</option>
-                            <option value="1">หลอดไฟดวงที่ 2 (Ch 1)</option>
-                            <option value="2">หลอดไฟดวงที่ 3 (Ch 2)</option>
-                            <option value="3">หลอดไฟดวงที่ 4 (Ch 3)</option>
-                            <option value="4">พัดลมตัวที่ 1 (Ch 4)</option>
-                            <option value="5">พัดลมตัวที่ 2 (Ch 5)</option>
-                            <option value="6">พัดลมตัวที่ 3 (Ch 6)</option>
+                            <option value="0">ไฟห้องนั่งเล่น (Ch 0)</option>
+                            <option value="1">ไฟห้องครัว (Ch 1)</option>
+                            <option value="2">ไฟห้องน้ำ (Ch 2)</option>
+                            <option value="3">ไฟห้องนอน (Ch 3)</option>
+                            <option value="4">พัดลมห้องครัว (Ch 4)</option>
+                            <option value="5">พัดลมห้องนอน (Ch 5)</option>
+                            <option value="6">พัดลมห้องนั่งเล่น (Ch 6)</option>
                         </select>
                     </div>
                     <div>
@@ -783,13 +783,13 @@
             },
             board: 'ESP32', // 'ESP32' or 'ESP32S3'
             devices: [
-                { name: 'หลอดไฟดวงที่ 1', type: 'light', channel: 0, state: false },
-                { name: 'หลอดไฟดวงที่ 2', type: 'light', channel: 1, state: false },
-                { name: 'หลอดไฟดวงที่ 3', type: 'light', channel: 2, state: false },
-                { name: 'หลอดไฟดวงที่ 4', type: 'light', channel: 3, state: false },
-                { name: 'พัดลมตัวที่ 1', type: 'fan', channel: 4, state: false },
-                { name: 'พัดลมตัวที่ 2', type: 'fan', channel: 5, state: false },
-                { name: 'พัดลมตัวที่ 3', type: 'fan', channel: 6, state: false }
+                { name: 'ไฟห้องนั่งเล่น', type: 'light', channel: 0, state: false },
+                { name: 'ไฟห้องครัว', type: 'light', channel: 1, state: false },
+                { name: 'ไฟห้องน้ำ', type: 'light', channel: 2, state: false },
+                { name: 'ไฟห้องนอน', type: 'light', channel: 3, state: false },
+                { name: 'พัดลมห้องครัว', type: 'fan', channel: 4, state: false },
+                { name: 'พัดลมห้องนอน', type: 'fan', channel: 5, state: false },
+                { name: 'พัดลมห้องนั่งเล่น', type: 'fan', channel: 6, state: false }
             ],
             sensor: { temp: 28.5, hum: 65.0, lastUpdate: new Date() },
             autoFan: {
@@ -1698,13 +1698,13 @@
             const pins = PIN_PROFILES[appState.board];
 
             tbody.innerHTML = `
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">หลอดไฟดวงที่ 1 (Ch 0)</td><td class="p-3 font-mono">Relay IN1</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[0]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 1</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">หลอดไฟดวงที่ 2 (Ch 1)</td><td class="p-3 font-mono">Relay IN2</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[1]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 2</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">หลอดไฟดวงที่ 3 (Ch 2)</td><td class="p-3 font-mono">Relay IN3</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[2]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 3</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">หลอดไฟดวงที่ 4 (Ch 3)</td><td class="p-3 font-mono">Relay IN4</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[3]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 4</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมตัวที่ 1 (Ch 4)</td><td class="p-3 font-mono">Relay IN5</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[0]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 1 (รองรับ Auto Temp)</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมตัวที่ 2 (Ch 5)</td><td class="p-3 font-mono">Relay IN6</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[1]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 2 (รองรับ Auto Temp)</td></tr>
-                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมตัวที่ 3 (Ch 6)</td><td class="p-3 font-mono">Relay IN7</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[2]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 3 (รองรับ Auto Temp)</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">ไฟห้องนั่งเล่น (Ch 0)</td><td class="p-3 font-mono">Relay IN1</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[0]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 1</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">ไฟห้องครัว (Ch 1)</td><td class="p-3 font-mono">Relay IN2</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[1]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 2</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">ไฟห้องน้ำ (Ch 2)</td><td class="p-3 font-mono">Relay IN3</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[2]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 3</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">ไฟห้องนอน (Ch 3)</td><td class="p-3 font-mono">Relay IN4</td><td class="p-3 font-mono text-amber-400 font-bold">GPIO ${pins.lights[3]}</td><td class="p-3 text-slate-400">ควบคุมเปิด-ปิดหลอดไฟ 4</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมห้องครัว (Ch 4)</td><td class="p-3 font-mono">Relay IN5</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[0]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 1 (รองรับ Auto Temp)</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมห้องนอน (Ch 5)</td><td class="p-3 font-mono">Relay IN6</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[1]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 2 (รองรับ Auto Temp)</td></tr>
+                <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">พัดลมห้องนั่งเล่น (Ch 6)</td><td class="p-3 font-mono">Relay IN7</td><td class="p-3 font-mono text-emerald-400 font-bold">GPIO ${pins.fans[2]}</td><td class="p-3 text-slate-400">ควบคุมพัดลม 3 (รองรับ Auto Temp)</td></tr>
                 <tr class="hover:bg-slate-900/40"><td class="p-3 font-semibold text-white">เซนเซอร์ DHT22</td><td class="p-3 font-mono">DATA Pin</td><td class="p-3 font-mono text-cyan-400 font-bold">GPIO ${pins.dht}</td><td class="p-3 text-slate-400">อ่านอุณหภูมิและความชื้นห้อง</td></tr>
             `;
         }
